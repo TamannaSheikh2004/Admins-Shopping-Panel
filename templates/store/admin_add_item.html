@@ -1,0 +1,41 @@
+{% extends 'store/admin_base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-4">Add New Item</h2>
+
+<div class="card p-4 shadow-sm border-0" style="max-width: 600px;">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-bold">Item Name</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g., Summer Dress" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Category</label>
+            <select name="category" class="form-select" required>
+                <option value="Clothes">Clothing</option>
+                <option value="Food">Food & Beverage</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home">Home & Decor</option>
+                <option value="Beauty">Health & Beauty</option>
+                <option value="General">General / Other</option>
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Price ($)</label>
+                <input type="number" name="price" class="form-control" min="1" placeholder="e.g., 25" required>
+            </div>
+            <div class="col-md-6 mb-4">
+                <label class="form-label fw-bold">Quantity</label>
+                <input type="number" name="quantity" class="form-control" min="1" placeholder="e.g., 100" required>
+            </div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-bold">Product Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+            <div class="form-text">Upload a high-quality product image (.jpg, .png)</div>
+        </div>
+        <button type="submit" class="btn btn-primary px-4 fw-bold">Add Item to SlayStation</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,475 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<!-- Custom Styles for Landing Page Specific Elements -->
+<style>
+    /* Full Width Override */
+    .container,
+    .container-fluid {
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .landing-wrapper {
+        margin-top: -1.5rem;
+        /* Offset base container margin */
+        color: white;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        position: relative;
+        height: 90vh;
+        min-height: 700px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, #111827 100%),
+            url('https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 20px;
+        animation: fadeUp 1s ease forwards;
+        opacity: 0;
+        text-shadow: 0 0 30px rgba(255, 0, 102, 0.6);
+    }
+
+    .hero-title span {
+        color: #ff0066;
+        display: block;
+        font-size: 6rem;
+    }
+
+    /* Floating Tags Marquee */
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        background: #ff0066;
+        padding: 15px 0;
+        position: relative;
+        z-index: 5;
+    }
+
+    .marquee-content {
+        display: flex;
+        white-space: nowrap;
+        animation: scroll 20s linear infinite;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #fff;
+    }
+
+    .marquee-item {
+        margin: 0 40px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* Category Grids like SHEIN */
+    .grid-section {
+        padding: 100px 5%;
+        background-color: #111827;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        grid-auto-rows: 350px;
+    }
+
+    .grid-item {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .grid-item:hover {
+        transform: translateY(-10px) scale(1.02);
+        z-index: 2;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 102, 0.3);
+    }
+
+    .grid-item-large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .grid-item-tall {
+        grid-row: span 2;
+    }
+
+    .grid-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .grid-item:hover .grid-bg {
+        transform: scale(1.1);
+    }
+
+    .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(17, 24, 39, 0.9) 0%, rgba(17, 24, 39, 0) 60%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px;
+    }
+
+    .grid-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 5px;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+    }
+
+    .grid-action {
+        color: #ff0066;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s ease 0.1s;
+    }
+
+    .grid-item:hover .grid-title,
+    .grid-item:hover .grid-action {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Trend Section */
+    .trend-section {
+        padding: 80px 5%;
+        background-color: #0f141e;
+        /* Slightly darker */
+    }
+
+    .trend-scroll {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        padding-bottom: 40px;
+        scrollbar-width: none;
+        /* Firefox */
+        scroll-snap-type: x mandatory;
+    }
+
+    .trend-scroll::-webkit-scrollbar {
+        display: none;
+        /* Chrome */
+    }
+
+    .trend-card {
+        flex: 0 0 300px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 20px;
+        scroll-snap-align: start;
+        transition: all 0.3s ease;
+    }
+
+    .trend-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 0, 102, 0.4);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .trend-img-box {
+        height: 300px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        background: #1f2937;
+        position: relative;
+    }
+
+    .trend-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .badge-blur {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(17, 24, 39, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Responsive Grid Adjustments */
+    @media (max-width: 1200px) {
+        .grid-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .hero-title {
+            font-size: 3.5rem;
+        }
+
+        .hero-title span {
+            font-size: 4rem;
+        }
+
+        .grid-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-item-large,
+        .grid-item-tall {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .grid-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="landing-wrapper">
+    <!-- Hero Spline / Background -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Unleash Your <span>Aesthetic</span>
+            </h1>
+            <p class="fs-4 text-light opacity-75 mb-5 mx-auto"
+                style="max-width: 600px; animation: fadeUp 1s ease forwards 0.2s; opacity: 0;">
+                The ultimate destination for premium tech, viral fashion, and uncompromising lifestyle gear.
+            </p>
+            <div style="animation: fadeUp 1s ease forwards 0.4s; opacity: 0;">
+                <a href="{% url 'shop' %}" class="btn btn-slay py-3 px-5 fs-4 text-uppercase tracking-wide"
+                    style="border-radius: 30px;">
+                    Shop The Drop <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Endless Marquee -->
+    <div class="marquee-container shadow-lg">
+        <div class="marquee-content">
+            <!-- Double up content for infinite seamless scroll -->
+            <div class="marquee-item"><i class="bi bi-lightning-charge-fill text-dark"></i> NEW ARRIVALS EVERY FRIDAY
+            </div>
+            <div class="marquee-item"><i class="bi bi-tsunami text-dark"></i> STAY AHEAD OF THE TREND</div>
+            <div class="marquee-item"><i class="bi bi-star-fill text-dark"></i> PREMIUM QUALITY GUARANTEED</div>
+            <div class="marquee-item"><i class="bi bi-globe-americas text-dark"></i> GLOBAL SHIPPING AVAILABLE</div>
+
+            <div class="marquee-item"><i class="bi bi-lightning-charge-fill text-dark"></i> NEW ARRIVALS EVERY FRIDAY
+            </div>
+            <div class="marquee-item"><i class="bi bi-tsunami text-dark"></i> STAY AHEAD OF THE TREND</div>
+            <div class="marquee-item"><i class="bi bi-star-fill text-dark"></i> PREMIUM QUALITY GUARANTEED</div>
+            <div class="marquee-item"><i class="bi bi-globe-americas text-dark"></i> GLOBAL SHIPPING AVAILABLE</div>
+        </div>
+    </div>
+
+    <!-- Editorial / SHEIN Style Grid -->
+    <section class="grid-section">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h2 class="brand-font fw-bold fs-1 m-0">The Lookbook</h2>
+                <p class="text-secondary tracking-wide text-uppercase mb-0 mt-2">Curated Categories</p>
+            </div>
+            <a href="{% url 'shop' %}"
+                class="text-slay text-decoration-none fw-bold text-uppercase d-none d-md-block">View All <i
+                    class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="grid-container">
+            <!-- Large Focus Item -->
+            <div class="grid-item grid-item-large" onclick="window.location.href='{% url 'shop' %}'">
+                <img src="https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Tech" class="grid-bg">
+                <div class="grid-overlay">
+                    <h3 class="grid-title">Neon Tech</h3>
+                    <div class="grid-action">Shop The Setup <i class="bi bi-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Standard Item -->
+            <div class="grid-item" onclick="window.location.href='{% url 'shop' %}'">
+                <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Streetwear" class="grid-bg">
+                <div class="grid-overlay">
+                    <h3 class="grid-title">Apparel</h3>
+                    <div class="grid-action">Explore <i class="bi bi-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Tall Item -->
+            <div class="grid-item grid-item-tall" onclick="window.location.href='{% url 'shop' %}'">
+                <img src="https://images.unsplash.com/photo-1608248593842-83e9af0c9df7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Accessories" class="grid-bg">
+                <div class="grid-overlay">
+                    <h3 class="grid-title">Essentials</h3>
+                    <div class="grid-action">Cop Now <i class="bi bi-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Standard Item -->
+            <div class="grid-item" onclick="window.location.href='{% url 'shop' %}'">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Footwear" class="grid-bg">
+                <div class="grid-overlay">
+                    <h3 class="grid-title">Hype Kicks</h3>
+                    <div class="grid-action">Explore <i class="bi bi-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Standard Item -->
+            <div class="grid-item" onclick="window.location.href='{% url 'shop' %}'">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Audio" class="grid-bg">
+                <div class="grid-overlay">
+                    <h3 class="grid-title">Audiophile</h3>
+                    <div class="grid-action">Explore <i class="bi bi-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side-scrolling Trending Products -->
+    <section class="trend-section">
+        <h2 class="brand-font fw-bold fs-1 mb-5 text-center">Trending Drops</h2>
+
+        <div class="trend-scroll">
+            <div class="trend-card">
+                <div class="trend-img-box">
+                    <div class="badge-blur"><i class="bi bi-fire text-danger"></i> Trending</div>
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Product">
+                </div>
+                <h5 class="fw-bold mb-1 text-white">SlayStudio Headphones</h5>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fs-4 fw-bold text-slay">$299</span>
+                    <a href="{% url 'shop' %}" class="btn btn-outline-light rounded-pill btn-sm fw-bold px-3">View
+                        Item</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-img-box">
+                    <div class="badge-blur"><i class="bi bi-star-fill text-warning"></i> Bestseller</div>
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Product">
+                </div>
+                <h5 class="fw-bold mb-1 text-white">Minimalist Smart Watch</h5>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fs-4 fw-bold text-slay">$149</span>
+                    <a href="{% url 'shop' %}" class="btn btn-outline-light rounded-pill btn-sm fw-bold px-3">View
+                        Item</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-img-box">
+                    <div class="badge-blur"><i class="bi bi-lightning-charge-fill text-info"></i> Just Dropped</div>
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Product">
+                </div>
+                <h5 class="fw-bold mb-1 text-white">HyperPulse Smartwatch</h5>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fs-4 fw-bold text-slay">$199</span>
+                    <a href="{% url 'shop' %}" class="btn btn-outline-light rounded-pill btn-sm fw-bold px-3">View
+                        Item</a>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-img-box">
+                    <div class="badge-blur"><i class="bi bi-gem text-primary"></i> Premium</div>
+                    <img src="https://images.unsplash.com/photo-1585386959920-141b5018d227?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Product">
+                </div>
+                <h5 class="fw-bold mb-1 text-white">X-Force Mechanical Keyboard</h5>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fs-4 fw-bold text-slay">$129</span>
+                    <a href="{% url 'shop' %}" class="btn btn-outline-light rounded-pill btn-sm fw-bold px-3">View
+                        Item</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer snippet (just for landing to give it that e-com feel) -->
+    <footer class="bg-black py-5 border-top border-secondary border-opacity-25" style="margin-bottom: -1.5rem;">
+        <div class="container text-center">
+            <h3 class="brand-font fw-bold mb-4 opacity-50">Slay<span class="text-slay">Station</span></h3>
+            <p class="text-secondary small">© {% now "Y" %} SlayStation. All Rights Reserved. Stay aesthetic.</p>
+        </div>
+    </footer>
+</div>
+
+{% endblock %}

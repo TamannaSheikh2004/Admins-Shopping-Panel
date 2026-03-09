@@ -1,0 +1,69 @@
+{% extends 'store/admin_base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-4">Current Inventory</h2>
+
+{% if refill_needed %}
+<div class="alert alert-warning shadow-sm border-0">
+    <h5 class="fw-bold"><i class="bi bi-exclamation-triangle"></i> Low Stock Alert</h5>
+    The following items have less than 10 in stock:
+    <ul class="mb-0 mt-2">
+        {% for item in refill_needed %}
+        <li><strong>{{ item.name }}</strong> ({{ item.quantity }} left)</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="card shadow-sm border-0 p-4 mt-4">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Image</th>
+                <th>Item ID</th>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Cost</th>
+                <th>Quantity Available</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody class="align-middle">
+            {% for item in items %}
+            <tr>
+                <td>
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="rounded shadow-sm"
+                        style="width: 50px; height: 50px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-light rounded d-flex align-items-center justify-content-center text-muted border"
+                        style="width: 50px; height: 50px; font-size: 0.8rem;">
+                        No Img
+                    </div>
+                    {% endif %}
+                </td>
+                <td class="text-muted fw-bold">#{{ item.id }}</td>
+                <td class="fw-bold fs-5">{{ item.name }}</td>
+                <td><span class="badge bg-secondary rounded-pill bg-opacity-75">{{ item.category }}</span></td>
+                <td class="fw-bold text-success">${{ item.cost }}</td>
+                <td class="fw-bold">{{ item.quantity }}</td>
+                <td>
+                    {% if item.quantity == 0 %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                    {% elif item.quantity < 10 %} <span class="badge bg-warning text-dark">Low Stock</span>
+                        {% else %}
+                        <span class="badge bg-success">In Stock</span>
+                        {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center text-muted py-5">
+                    <i class="bi bi-box-seam fs-1 d-block mb-3"></i>
+                    No items in the SlayStation inventory yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

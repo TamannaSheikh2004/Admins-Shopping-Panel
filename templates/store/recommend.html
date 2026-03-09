@@ -1,0 +1,60 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="row justify-content-center pt-4 mb-5 pb-5">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="text-center mb-5">
+            <h2 class="brand-font fw-bold mb-3">Curate The Collection</h2>
+            <p class="text-muted">Is there a must-have premium item missing from SlayStation? Let us know what we should
+                stock next.</p>
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small text-uppercase tracking-wide">Item
+                        Name</label>
+                    <input type="text" name="item_name" class="form-control form-control-lg bg-light border-0" required
+                        placeholder="What should we sell?">
+                </div>
+
+                <div class="mb-5">
+                    <label class="form-label fw-bold text-secondary small text-uppercase tracking-wide">Why is it
+                        essential?</label>
+                    <textarea name="description" class="form-control form-control-lg bg-light border-0" rows="4"
+                        required placeholder="Tell us why this belongs on SlayStation..."></textarea>
+                </div>
+
+                <button type="submit"
+                    class="btn btn-dark w-100 rounded-pill py-3 fs-5 fw-bold shadow-sm custom-hover-btn">
+                    Submit Recommendation <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .tracking-wide {
+        letter-spacing: 1px;
+    }
+
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .custom-hover-btn {
+        transition: all 0.3s ease;
+    }
+
+    .custom-hover-btn:hover {
+        background-color: #ff0066;
+        border-color: #ff0066;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 0, 102, 0.3) !important;
+    }
+</style>
+{% endblock %}

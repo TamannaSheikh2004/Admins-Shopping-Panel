@@ -1,0 +1,136 @@
+{% extends 'store/admin_base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="brand-font fw-bold text-white mb-1">Community Pulse</h2>
+        <p class="text-secondary small text-uppercase tracking-wide mb-0">Customer Engagement & Insights</p>
+    </div>
+    <div class="bg-dark bg-opacity-50 px-4 py-2 border border-secondary border-opacity-25 rounded-pill shadow-sm">
+        <span class="text-white fw-bold"><i class="bi bi-people-fill text-info me-2"></i> Voice of Customer</span>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Recommendations -->
+    <div class="col-lg-6">
+        <h4 class="brand-font fw-bold text-white mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+            <i class="bi bi-lightbulb-fill text-warning me-2"></i> Product Requests
+        </h4>
+
+        <div class="card bg-dark bg-opacity-50 border border-secondary border-opacity-25 shadow-lg p-0 h-100 overflow-hidden"
+            style="border-radius: 20px;">
+            <div class="overflow-auto p-4 custom-scrollbar" style="max-height: 600px;">
+                {% for rec in recommendations %}
+                <div
+                    class="bg-black bg-opacity-25 border border-secondary border-opacity-25 rounded-4 p-4 mb-3 position-relative indicator-card">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-slay opacity-0 transition-all rounded-4 hover-bg"
+                        style="pointer-events: none;"></div>
+                    <div class="d-flex justify-content-between align-items-start mb-3 position-relative z-1">
+                        <div>
+                            <span
+                                class="badge bg-slay bg-opacity-25 text-slay border border-slay border-opacity-50 rounded-pill px-3 py-1 mb-2 small tracking-wide">REQUESTED</span>
+                            <h5 class="fw-bold text-white mb-0">{{ rec.item_name }}</h5>
+                        </div>
+                        <small class="text-secondary">{{ rec.created_at|date:"M d, Y" }}</small>
+                    </div>
+                    <p class="text-light mb-2">"{{ rec.description }}"</p>
+                    <div class="small text-secondary fw-bold">
+                        <i class="bi bi-person-badge me-1"></i> Suggested by:
+                        <span class="text-white">{{ rec.customer_name }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox fs-1 text-secondary opacity-25 d-block mb-3"></i>
+                    <p class="text-secondary mb-0">No product requests in queue.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Reviews -->
+    <div class="col-lg-6">
+        <h4 class="brand-font fw-bold text-white mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+            <i class="bi bi-star-fill text-warning me-2"></i> Recent Reviews
+        </h4>
+
+        <div class="card bg-dark bg-opacity-50 border border-secondary border-opacity-25 shadow-lg p-0 h-100 overflow-hidden"
+            style="border-radius: 20px;">
+            <div class="overflow-auto p-4 custom-scrollbar" style="max-height: 600px;">
+                {% for review in reviews %}
+                <div
+                    class="bg-black bg-opacity-25 border border-secondary border-opacity-25 rounded-4 p-4 mb-3 position-relative indicator-card">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-warning opacity-0 transition-all rounded-4 hover-bg"
+                        style="pointer-events: none;"></div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold text-white mb-0">
+                            <i class="bi bi-person-circle me-2 text-secondary"></i>
+                            {{ review.customer_name }}
+                        </h6>
+                        <div
+                            class="text-warning small bg-warning bg-opacity-10 border border-warning border-opacity-25 px-2 py-1 rounded-pill">
+                            <i class="bi bi-star-fill"></i> <span class="fw-bold ms-1">{{ review.rating }}/5</span>
+                        </div>
+                    </div>
+                    <p class="text-light mb-3">"{{ review.content }}"</p>
+                    <small class="text-secondary d-block text-end">
+                        {{ review.created_at|date:'M d, Y H:i' }}
+                    </small>
+                </div>
+                {% empty %}
+                <div class="text-center py-5">
+                    <i class="bi bi-chat-slash fs-1 text-secondary opacity-25 d-block mb-3"></i>
+                    <p class="text-secondary mb-0">No customer reviews yet.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tracking-wide {
+        letter-spacing: 1px;
+    }
+
+    .text-slay {
+        color: #ff0066;
+    }
+
+    .bg-slay {
+        background-color: #ff0066;
+    }
+
+    .indicator-card {
+        transition: transform 0.3s ease;
+    }
+
+    .indicator-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .indicator-card:hover .hover-bg {
+        opacity: 0.05 !important;
+    }
+
+    /* Custom Scrollbar for dark theme */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+</style>
+{% endblock %}

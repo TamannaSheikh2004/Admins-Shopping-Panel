@@ -1,0 +1,132 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="row pt-4 mb-5 pb-5 g-5">
+    <!-- Post Review Column -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 sticky-top" style="top: 100px;">
+            <div class="text-center mb-4">
+                <i class="bi bi-chat-heart text-danger fs-1 mb-2"></i>
+                <h4 class="brand-font fw-bold">Share the Vibe</h4>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-4 text-center border-bottom pb-4">
+                    <label
+                        class="form-label fw-bold text-secondary small text-uppercase tracking-wide d-block mb-3">Rate
+                        your experience</label>
+
+                    <div class="rating-input d-flex justify-content-center flex-row-reverse fs-3">
+                        <input type="radio" name="rating" value="5" id="star-5" required checked><label for="star-5"><i
+                                class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="rating" value="4" id="star-4"><label for="star-4"><i
+                                class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="rating" value="3" id="star-3"><label for="star-3"><i
+                                class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="rating" value="2" id="star-2"><label for="star-2"><i
+                                class="bi bi-star-fill"></i></label>
+                        <input type="radio" name="rating" value="1" id="star-1"><label for="star-1"><i
+                                class="bi bi-star-fill"></i></label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small text-uppercase tracking-wide">Your
+                        Review</label>
+                    <textarea name="content" class="form-control border-0 bg-light rounded-3 p-3" rows="4" required
+                        placeholder="Tell everyone how much you loved it..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-slay w-100 rounded-pill py-3 fw-bold shadow-sm">
+                    Post Review <i class="bi bi-send-fill ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Reviews Column -->
+    <div class="col-lg-8">
+        <h3 class="brand-font fw-bold mb-4 border-bottom pb-3">What people are saying</h3>
+
+        <div class="row g-4">
+            {% for review in reviews %}
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 review-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">{{ review.customer_name }}</h5>
+                            <small class="text-secondary opacity-75">{{ review.created_at|date:"M d, Y" }}</small>
+                        </div>
+                        <div class="text-warning fs-5">
+                            <!-- Helper to show loop x times isn't natively trivial in raw django templates without custom tags, so using a simple conditional mapping -->
+                            <i class="bi bi-star-fill"></i>
+                            {% if review.rating > 1 %}<i class="bi bi-star-fill"></i>{% else %}<i
+                                class="bi bi-star text-muted opacity-25"></i>{% endif %}
+                            {% if review.rating > 2 %}<i class="bi bi-star-fill"></i>{% else %}<i
+                                class="bi bi-star text-muted opacity-25"></i>{% endif %}
+                            {% if review.rating > 3 %}<i class="bi bi-star-fill"></i>{% else %}<i
+                                class="bi bi-star text-muted opacity-25"></i>{% endif %}
+                            {% if review.rating > 4 %}<i class="bi bi-star-fill"></i>{% else %}<i
+                                class="bi bi-star text-muted opacity-25"></i>{% endif %}
+                        </div>
+                    </div>
+                    <p class="mb-0 text-muted" style="line-height: 1.6;">"{{ review.content }}"</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5 my-5 bg-white rounded-4 shadow-sm border border-opacity-10">
+                    <i class="bi bi-emoji-sunglasses fs-1 text-muted opacity-25 d-block mb-3"></i>
+                    <h4 class="brand-font fw-bold text-dark mb-2">It's quiet here.</h4>
+                    <p class="text-muted mb-0">Be the very first to review SlayStation!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .tracking-wide {
+        letter-spacing: 1px;
+    }
+
+    .review-card {
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .review-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Star Rating CSS Hack for visually appealing radio buttons */
+    .rating-input {
+        direction: rtl;
+        /* Allows sibling combinator to colour previous stars */
+    }
+
+    .rating-input input {
+        display: none;
+    }
+
+    .rating-input label {
+        color: #e5e7eb;
+        cursor: pointer;
+        padding: 0 5px;
+        transition: color 0.2s ease;
+    }
+
+    .rating-input label:hover,
+    .rating-input label:hover~label,
+    .rating-input input:checked~label {
+        color: #f59e0b;
+        /* Tailwind Gold */
+    }
+
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 4px rgba(255, 0, 102, 0.1);
+    }
+</style>
+{% endblock %}

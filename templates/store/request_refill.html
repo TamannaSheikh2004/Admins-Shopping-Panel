@@ -1,0 +1,20 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-5 mt-4 shadow-sm">
+            <h3 class="fw-bold mb-4" style="color: #667eea;">Request Refill</h3>
+            <p class="text-muted">Is your favorite item out of stock? Let us know!</p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Item Name</label>
+                    <input type="text" name="item_name" class="form-control" placeholder="E.g., Magic Keyboard"
+                        required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

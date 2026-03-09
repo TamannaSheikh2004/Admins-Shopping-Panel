@@ -1,0 +1,172 @@
+{% extends 'store/admin_base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="brand-font fw-bold text-white mb-1">Performance Matrix</h2>
+        <p class="text-secondary small text-uppercase tracking-wide mb-0">Hot & Cold Sales Analysis</p>
+    </div>
+    <div class="bg-dark bg-opacity-50 px-4 py-2 border border-secondary border-opacity-25 rounded-pill shadow-sm">
+        <span class="text-white fw-bold"><i class="bi bi-graph-up-arrow text-slay me-2"></i> Real-time Analytics</span>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Hottest Selling -->
+    <div class="col-md-6">
+        <div class="card bg-dark border border-secondary border-opacity-25 shadow-lg h-100 p-0 overflow-hidden position-relative glow-card glow-danger"
+            style="border-radius: 20px;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-slay opacity-10" style="pointer-events: none;">
+            </div>
+            <div class="p-5 position-relative z-1 d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <h4 class="brand-font fw-bold text-white mb-0">
+                        <i class="bi bi-fire text-slay me-2 fs-3 align-middle"></i> Hottest Selling
+                    </h4>
+                    <span
+                        class="badge bg-slay bg-opacity-25 text-slay border border-slay border-opacity-50 rounded-pill px-3 py-2 tracking-wide">TOP
+                        TIER</span>
+                </div>
+
+                <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                    {% if hot_item %}
+                    {% for item in hot_item %}
+                    <div class="text-center mb-4">
+                        <h1 class="display-3 brand-font fw-bold text-white text-shadow-glow mb-2">{{ item.item_name }}
+                        </h1>
+                        <div
+                            class="d-inline-flex align-items-center bg-black bg-opacity-50 rounded-pill px-4 py-2 border border-secondary border-opacity-25">
+                            <span class="text-secondary me-2">Units Moved:</span>
+                            <span class="fs-4 fw-bold text-slay">{{ item.total_qty }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center text-secondary py-5">
+                        <i class="bi bi-cart-x fs-1 d-block mb-3 opacity-25"></i>
+                        <p class="mb-0">Awaiting sales data ignition.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coldest Selling -->
+    <div class="col-md-6">
+        <div class="card bg-dark border border-secondary border-opacity-25 shadow-lg h-100 p-0 overflow-hidden position-relative glow-card glow-info"
+            style="border-radius: 20px;">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-info opacity-10" style="pointer-events: none;">
+            </div>
+            <div class="p-5 position-relative z-1 d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <h4 class="brand-font fw-bold text-white mb-0">
+                        <i class="bi bi-snow2 text-info me-2 fs-3 align-middle"></i> Coldest Selling
+                    </h4>
+                    <span
+                        class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 rounded-pill px-3 py-2 tracking-wide">NEEDS
+                        BOOST</span>
+                </div>
+
+                <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                    {% if cold_item %}
+                    {% for item in cold_item %}
+                    <div class="text-center mb-4">
+                        <h1 class="display-4 brand-font fw-bold text-white opacity-75 mb-2">{{ item.item_name }}</h1>
+                        <div
+                            class="d-inline-flex align-items-center bg-black bg-opacity-50 rounded-pill px-4 py-2 border border-secondary border-opacity-25">
+                            <span class="text-secondary me-2">Units Moved:</span>
+                            <span class="fs-5 fw-bold text-info">{{ item.total_qty }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center text-secondary py-5">
+                        <i class="bi bi-cart-x fs-1 d-block mb-3 opacity-25"></i>
+                        <p class="mb-0">Awaiting sales data calculation.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card bg-dark bg-opacity-50 border border-secondary border-opacity-25 shadow-lg p-0 overflow-hidden"
+    style="border-radius: 20px;">
+    <div
+        class="p-4 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center bg-black bg-opacity-25">
+        <h5 class="brand-font fw-bold text-white mb-0"><i class="bi bi-database-fill text-secondary me-2"></i>
+            Comprehensive Ledger</h5>
+    </div>
+    <div class="table-responsive m-0">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead class="table-active text-secondary small text-uppercase tracking-wide">
+                <tr>
+                    <th class="ps-4 py-3 border-secondary border-opacity-25">Product Name</th>
+                    <th class="pe-4 py-3 border-secondary border-opacity-25 text-end">Total Volume Sold</th>
+                </tr>
+            </thead>
+            <tbody class="border-secondary border-opacity-25">
+                {% for item in all_items %}
+                <tr>
+                    <td class="ps-4 py-3 fw-bold text-light">
+                        {{ item.item_name }}
+                    </td>
+                    <td class="pe-4 py-3 text-end">
+                        <span
+                            class="badge bg-secondary bg-opacity-25 border border-secondary border-opacity-50 text-light px-3 py-2 rounded-pill tracking-wide fs-6">
+                            {{ item.total_qty }} <span class="fw-normal opacity-75 ms-1">units</span>
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center text-secondary py-5">
+                        <i class="bi bi-clipboard-x fs-1 d-block mb-3 opacity-25"></i>
+                        No aggregate sales data recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #111827;
+    }
+
+    .tracking-wide {
+        letter-spacing: 1px;
+    }
+
+    .text-slay {
+        color: #ff0066;
+    }
+
+    .bg-slay {
+        background-color: #ff0066;
+    }
+
+    .text-shadow-glow {
+        text-shadow: 0 0 20px rgba(255, 0, 102, 0.5);
+    }
+
+    .glow-card {
+        transition: all 0.4s ease;
+    }
+
+    .glow-danger:hover {
+        box-shadow: 0 10px 40px rgba(255, 0, 102, 0.2) !important;
+        border-color: rgba(255, 0, 102, 0.5) !important;
+        transform: translateY(-5px);
+    }
+
+    .glow-info:hover {
+        box-shadow: 0 10px 40px rgba(13, 202, 240, 0.2) !important;
+        border-color: rgba(13, 202, 240, 0.5) !important;
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
